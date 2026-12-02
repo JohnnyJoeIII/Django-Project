@@ -1,4 +1,19 @@
+# Virtual environment
 ll_env/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Database
 db.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Collected static files
+staticfiles/
+
+# Local development files
+*.log

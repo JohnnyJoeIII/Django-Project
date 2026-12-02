@@ -1,19 +1,35 @@
+
 {% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 
-    <p>Topic: {{ topic.text }}</p>
+<h1 class="mb-4">{{ topic.text }}</h1>
 
-    <p>Entries:</p>
-    <ul>
-        {% for entry in entries %}
-            <li>
-                <p>{{ entry.date_added|date:'M d, Y H:i' }}</p>
-                <p>{{ entry.text|linebreaks }}</p>
-            </li>
-        {% empty %}
-            <li>There are no entries for this topic yet.</li>
-        {% endfor %}
-    </ul>
+<a class="btn btn-primary mb-3"
+    href="{% url 'learning_logs:new_entry' topic.id %}">
+    Add a new entry
+</a>
+
+<h3 class="mb-3">Entries</h3>
+
+{% for entry in entries %}
+    <div class="card mb-3">
+        <div class="card-header">
+            {{ entry.date_added|date:'M d, Y H:i' }}
+        </div>
+
+        <div class="card-body">
+            <p class="card-text">{{ entry.text|linebreaks }}</p>
+
+            <a class="btn btn-outline-primary btn-sm"
+                href="{% url 'learning_logs:edit_entry' entry.id %}">
+                Edit entry
+            </a>
+        </div>
+    </div>
+{% empty %}
+    <p>There are no entries for this topic yet.</p>
+{% endfor %}
 
 {% endblock content %}

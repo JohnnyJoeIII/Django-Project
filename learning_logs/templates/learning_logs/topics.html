@@ -1,17 +1,32 @@
+
 {% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 
-    <p>Topics</p>
-    <ul>
-        {% for topic in topics %}
-            <li>
-                <a href="{% url 'learning_logs:topic' topic.id %}">
-                    {{ topic.text }}</a>
-            </li>
-        {% empty %}
-            <li>No topics have been added yet.</li>
-        {% endfor %}
-    </ul>
+<h1 class="mb-4">Topics</h1>
+
+<a class="btn btn-primary mb-3"
+    href="{% url 'learning_logs:new_topic' %}">
+    Add a new topic
+</a>
+
+<div class="row">
+    {% for topic in topics %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="{% url 'learning_logs:topic' topic.id %}">
+                            {{ topic.text }}
+                        </a>
+                    </h5>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No topics have been added yet.</p>
+    {% endfor %}
+</div>
 
 {% endblock content %}
