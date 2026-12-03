@@ -17,3 +17,6 @@ staticfiles/
 
 # Local development files
 *.log
+# IDE and operating system files
+.vscode/
+.DS_Store
